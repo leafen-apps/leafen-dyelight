@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Dyelight</title>
+<link rel="stylesheet" href="./style.css">
+<body data-state="opening">
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<main>
+  <header id="bar">
+    <button id="home" class="pebble" data-say-label="home"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    <button id="which"><b id="name"></b><small id="sort"></small></button>
+    <p id="count" aria-live="off"><b id="pours">0</b><small data-say="pours_word"></small></p>
+  </header>
+  <ul id="beads" hidden></ul>
+
+  <section id="title">
+    <h1>Dyelight</h1>
+    <p data-say="tagline"></p>
+  </section>
+
+  <div id="glasses" role="group" data-say-label="glasses"></div>
+
+  <section id="foot">
+    <div id="say"><p id="line" role="status"></p></div>
+    <div id="tools">
+      <button id="undo" class="pebble wide" hidden><svg viewBox="0 0 24 24"><path d="M9 6 4.5 10.5 9 15M5 10.5h8.5a5 5 0 0 1 0 10H11"/></svg><span data-say="undo"></span></button>
+      <button id="again" class="pebble wide" hidden><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4.2h-4.2"/></svg><span data-say="again"></span></button>
+      <button id="lamp" class="pebble wide" hidden><svg viewBox="0 0 24 24"><path d="M9 4h6M12 4v2.4M8 6.8h8l1.4 9.4H6.6zM8.4 19.5h7.2M12 10v3"/></svg><span data-say="lamp"></span></button>
+    </div>
+    <div id="end" hidden>
+      <div id="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h2 id="result"></h2>
+      <p id="fewest"></p>
+      <ol id="places" class="ranking"></ol>
+      <button id="next" class="main"></button>
+      <button id="better" class="plain"></button>
+    </div>
+    <div id="start" hidden>
+      <button id="begin" class="main"><span data-say="begin"></span></button>
+      <button id="know" class="plain" data-say="know"></button>
+    </div>
+    <div id="menu" hidden>
+      <button id="today" class="main card"><i id="today-bottle" class="bottle"></i><span><b data-say="today"></b><small id="today-note"></small></span></button>
+      <button id="way" class="main card quiet"><i id="way-number"></i><span><b id="way-name"></b><small id="way-note"></small></span></button>
+      <nav>
+        <button data-go="shelf" class="plain"><svg viewBox="0 0 24 24"><path d="M3.5 11h17M3.5 20h17M7 11V7.2l1-1.4V4h2v1.8l1 1.4V11M14.5 20v-3.6l.8-1.2V14h1.8v1.2l.8 1.2V20"/></svg><span data-say="shelf"></span></button>
+        <button data-go="ranks" class="plain"><svg viewBox="0 0 24 24"><path d="M4 20v-6h5v6M9.5 20V8h5v12M15 20v-8h5v8M3 20h18"/></svg><span data-say="ranks"></span></button>
+        <button id="hear" class="plain" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="cross" d="m16 9.5 5 5M21 9.5l-5 5"/></svg><span data-say="sound"></span></button>
+        <button data-go="settings" class="plain"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.8v4.4M9 14.8v4.4"/></svg><span data-say="settings"></span></button>
+      </nav>
+    </div>
+    <p id="note" role="alert"></p>
+  </section>
+</main>
+
+<section id="sheet" class="sheet" hidden>
+  <div class="page">
+    <header><button id="close" class="pebble" data-say-label="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><h2 id="sheet-name"></h2></header>
+    <div id="sheet-shelf" hidden>
+      <div class="month"><button id="earlier" class="pebble" data-say-label="earlier"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><h3 id="month"></h3><button id="later" class="pebble" data-say-label="later"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+      <div id="days"></div>
+      <p id="day-note"></p>
+      <dl id="own"></dl>
+    </div>
+    <div id="sheet-ranks" hidden>
+      <div class="tabs" role="tablist"><button id="tab-today" role="tab" data-say="today_tab"></button><button id="tab-week" role="tab" data-say="week_tab"></button></div>
+      <p id="rank-note"></p>
+      <ol id="ranking" class="ranking"></ol>
+      <p id="rank-few"></p>
+      <p id="yesterday"></p>
+      <p id="next-in"></p>
+    </div>
+    <div id="sheet-puzzles" hidden><p data-say="pick_note"></p><div id="numbers"></div><div class="row"><button id="numbers-before" class="pebble wide" data-say="earlier"></button><button id="numbers-after" class="pebble wide" data-say="later"></button></div></div>
+    <div id="sheet-settings" hidden>
+      <label class="switch"><span><b data-say="sound"></b><small data-say="sound_note"></small></span><input type="checkbox" id="sound"></label>
+      <label class="switch"><span><b data-say="patterns"></b><small data-say="patterns_note"></small></span><input type="checkbox" id="patterns"></label>
+      <label class="switch"><span><b data-say="nameless_set"></b><small data-say="nameless_note"></small></span><input type="checkbox" id="nameless"></label>
+      <h3 data-say="how"></h3>
+      <ul id="how"></ul>
+      <button id="clear" class="plain"></button>
+    </div>
+  </div>
+</section>
+
+<section id="elsewhere" class="sheet" hidden><div class="page middle"><h2 data-say="elsewhere"></h2><p data-say="elsewhere_note"></p><button id="here" class="main" data-say="here"></button></div></section>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
